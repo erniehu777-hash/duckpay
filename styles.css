@@ -1,0 +1,696 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 50%, #f7931e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+}
+
+/* 手機外框 */
+.phone-frame {
+    width: 375px;
+    max-width: 100%;
+    height: 812px;
+    max-height: 90vh;
+    background: #000;
+    border-radius: 40px;
+    padding: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 2px #333,
+                inset 0 0 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.phone-frame::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 25px;
+    background: #000;
+    border-radius: 0 0 20px 20px;
+    z-index: 10;
+}
+
+/* 手機螢幕 */
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 50%, #f7931e 100%);
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 狀態欄 */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    background: rgba(0, 0, 0, 0.1);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    height: 44px;
+}
+
+.status-left {
+    display: flex;
+    align-items: center;
+}
+
+.status-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.container {
+    width: 100%;
+    height: calc(100% - 44px);
+    background: white;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 自定義滾動條 */
+.container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.container::-webkit-scrollbar-thumb {
+    background: rgba(255, 107, 53, 0.3);
+    border-radius: 2px;
+}
+
+header {
+    background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 50%, #f7931e 100%);
+    color: white;
+    padding: 20px 20px 25px;
+    text-align: center;
+    position: relative;
+    border: 3px solid #e55a2b;
+    border-radius: 15px;
+    margin: 15px;
+    box-shadow: 0 4px 15px rgba(229, 90, 43, 0.3);
+    overflow: hidden; /* 防止圖片超出邊界 */
+}
+
+.header-top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.logo-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+}
+
+.duck-logos {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* 單張圖置中 */
+    align-items: center;
+    gap: 0;
+    margin: 0 auto 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 10px; /* 與圓角邊界留內距，避免貼邊 */
+    flex-wrap: nowrap; /* 兩張圖片強制同一行 */
+}
+
+.hero-pic {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    object-fit: contain;
+    display: block;
+    transform: translateX(-20px); /* 再向左移一點 */
+}
+
+.duck-logo {
+    width: 100%; /* 以區塊寬度為主，避免超出而被裁切 */
+    height: auto;
+    max-height: 160px; /* 控制最大高度 */
+    display: block;
+    object-fit: contain;
+    background: transparent;
+    flex: 0 1 33%; /* 兩側各佔約 33% */
+    min-width: 0; /* 允許彈性盒模型收縮，避免被擠出 */
+}
+
+.duck-left { order: 1; }
+.phone-center { order: 2; }
+.duck-right { order: 3; }
+
+.phone-center {
+    width: 100%;
+    height: auto; /* 以寬度縮放 */
+    max-height: 105px; /* 再放大手機圖 */
+    object-fit: contain;
+    flex: 0 1 26%; /* 再增加中間寬度，使手機更大 */
+    min-width: 0;
+}
+
+header h1 {
+    font-size: 2.2rem; /* 放大標題 */
+    margin-bottom: 8px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 0; /* 取消外框 */
+    text-shadow: none; /* 取消陰影黑邊 */
+}
+
+.header-logo {
+    width: auto;
+    height: 1.5rem;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    opacity: 0.95;
+}
+
+main {
+    padding: 20px;
+}
+
+/* 頁籤樣式 */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    color: #666;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tab-btn:active {
+    transform: scale(0.98);
+}
+
+.tab-btn.active {
+    color: #ff6b35;
+    background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+    border: 2px solid #ff6b35;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.requirements-section h2,
+.seller-section h2 {
+    color: #ff6b35;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #ff6b35;
+    padding-bottom: 8px;
+}
+
+.seller-section {
+    margin-top: 0;
+}
+
+/* 表單選擇框 */
+.form-select {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ff6b35' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #ff6b35;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.form-select:active {
+    border-color: #ff6b35;
+}
+
+/* 門市資訊顯示框 */
+.store-info {
+    margin: 15px 0;
+}
+
+.info-box {
+    background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+    border: 2px solid #ff6b35;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.info-box h3 {
+    color: #ff6b35;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.info-box p {
+    color: #333;
+    font-size: 0.9rem;
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    background: #fff5f0;
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 3px solid #ff6b35;
+}
+
+.form-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.optional {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 400;
+}
+
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.radio-label,
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.radio-label:active,
+.checkbox-label:active {
+    border-color: #ff6b35;
+    background: #fff5f0;
+    transform: scale(0.98);
+}
+
+.radio-label input[type="radio"],
+.checkbox-label input[type="checkbox"] {
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #ff6b35;
+    flex-shrink: 0;
+}
+
+.radio-label input[type="radio"]:checked + span,
+.checkbox-label input[type="checkbox"]:checked + span {
+    color: #ff6b35;
+    font-weight: 600;
+}
+
+.radio-label:has(input[type="radio"]:checked),
+.checkbox-label:has(input[type="checkbox"]:checked) {
+    border-color: #ff6b35;
+    background: #fff5f0;
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2);
+}
+
+.submit-btn {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+}
+
+/* 估價按鈕和結果 */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.estimate-btn {
+    flex: 1;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+    color: #333;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+}
+
+.estimate-btn:hover {
+    background: linear-gradient(135deg, #ffb347 0%, #ffd700 100%);
+    box-shadow: 0 6px 15px rgba(255, 215, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+.estimate-btn:active {
+    transform: scale(0.98);
+}
+
+.price-estimate {
+    margin: 20px 0;
+    animation: fadeIn 0.3s ease;
+}
+
+.price-box {
+    background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+    border: 2px solid #ffd700;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+.price-box h3 {
+    margin: 0 0 15px 0;
+    color: #ff6b35;
+    font-size: 1.1rem;
+}
+
+.price-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff6b35;
+    margin: 10px 0;
+}
+
+.price-note {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.results-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.results-section h2 {
+    color: #ff6b35;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid #ff6b35;
+    padding-bottom: 8px;
+}
+
+.results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.phone-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 18px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.phone-card:active {
+    transform: scale(0.98);
+}
+
+.phone-card.high-match {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.phone-card.medium-match {
+    border-color: #ffc107;
+    background: linear-gradient(135deg, #fffef8 0%, #ffffff 100%);
+}
+
+.match-score {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.match-score.high {
+    background: #28a745;
+    color: white;
+}
+
+.match-score.medium {
+    background: #ffc107;
+    color: #333;
+}
+
+.match-score.low {
+    background: #ffc107;
+    color: #333;
+}
+
+.phone-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.phone-brand {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.phone-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ff6b35;
+    margin-bottom: 12px;
+}
+
+.phone-specs {
+    margin-bottom: 12px;
+}
+
+.spec-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.85rem;
+}
+
+.spec-label {
+    color: #666;
+}
+
+.spec-value {
+    color: #333;
+    font-weight: 600;
+}
+
+.phone-features {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.features-title {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.feature-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.feature-tag {
+    background: #ff6b35;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+}
+
+.contact-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #ff6b35;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.contact-btn:active {
+    background: #e55a2b;
+    transform: scale(0.98);
+}
+
+.no-results {
+    text-align: center;
+    padding: 30px 20px;
+    color: #666;
+}
+
+.no-results-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.no-results h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+footer {
+    background: #f8f9fa;
+    padding: 15px;
+    text-align: center;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* 響應式設計 - 當螢幕小於手機尺寸時 */
+@media (max-width: 400px) {
+    body {
+        padding: 0;
+    }
+    
+    .phone-frame {
+        width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+    
+    .phone-frame::before {
+        display: none;
+    }
+    
+    .phone-screen {
+        border-radius: 0;
+    }
+}
+
+/* 桌面版 - 保持手機外觀但在中央顯示 */
+@media (min-width: 768px) {
+    body {
+        background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 50%, #f7931e 100%);
+    }
+}

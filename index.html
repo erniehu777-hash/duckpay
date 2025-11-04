@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大可手機預約媒合系統</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- 手機狀態欄 -->
+            <div class="status-bar">
+                <div class="status-left">
+                    <span class="time">9:41</span>
+                </div>
+                <div class="status-right">
+                    <span class="signal">📶</span>
+                    <span class="wifi">📶</span>
+                    <span class="battery">🔋</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <header>
+                    <div class="header-top">
+                        <div class="logo-brand">
+                            <img src="logo.png" alt="Logo" class="header-logo">
+                            <span class="brand-name">台灣大哥大</span>
+                        </div>
+                    </div>
+                    <div class="duck-logos">
+                        <img src="PIC.png" alt="主圖" class="hero-pic">
+                    </div>
+                    <h1>大可配</h1>
+                    <p class="subtitle">手機秒配對，換機超智慧！</p>
+                </header>
+
+        <main>
+            <!-- 頁籤切換 -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="buyer">我要買手機</button>
+                <button class="tab-btn" data-tab="seller">我要賣手機</button>
+            </div>
+
+            <!-- 買家流程 -->
+            <div id="buyerTab" class="tab-content active">
+                <section class="requirements-section">
+                    <h2>您的需求是什麼？</h2>
+                    <form id="requirementsForm">
+                    <!-- 預算範圍 -->
+                    <div class="form-group">
+                        <label class="form-label">預算範圍</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="budget" value="5000" required>
+                                <span>5,000 元以下</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="budget" value="10000">
+                                <span>5,000 - 10,000 元</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="budget" value="15000">
+                                <span>10,000 - 15,000 元</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="budget" value="20000">
+                                <span>15,000 - 20,000 元</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="budget" value="20001">
+                                <span>20,000 元以上</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 整新機/非整新機 -->
+                    <div class="form-group">
+                        <label class="form-label">機況偏好</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="condition" value="refurbished" required>
+                                <span>整新機</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="condition" value="non-refurbished">
+                                <span>非整新機</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="condition" value="both">
+                                <span>都可以</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 主要用途 -->
+                    <div class="form-group">
+                        <label class="form-label">主要用途 <span class="optional">(可多選)</span></label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="usage" value="camera">
+                                <span>📷 拍照攝影</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="usage" value="elderly">
+                                <span>👴 老人機（大螢幕、大字體、簡單操作）</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="usage" value="gaming">
+                                <span>🎮 遊戲娛樂</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="usage" value="business">
+                                <span>💼 商務辦公</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="usage" value="basic">
+                                <span>📞 基本通話與上網</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="usage" value="student">
+                                <span>📚 學生使用</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 品牌偏好 -->
+                    <div class="form-group">
+                        <label class="form-label">品牌偏好 <span class="optional">(可多選)</span></label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="iPhone">
+                                <span>🍎 iPhone</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="Samsung">
+                                <span>Samsung</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="OPPO">
+                                <span>OPPO</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="vivo">
+                                <span>vivo</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="Xiaomi">
+                                <span>小米</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="Huawei">
+                                <span>華為</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="ASUS">
+                                <span>ASUS</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="brand" value="none">
+                                <span>不限品牌</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 螢幕尺寸 -->
+                    <div class="form-group">
+                        <label class="form-label">螢幕尺寸偏好</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="screenSize" value="small" required>
+                                <span>小螢幕（5.5 吋以下）</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="screenSize" value="medium">
+                                <span>中螢幕（5.5 - 6.5 吋）</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="screenSize" value="large">
+                                <span>大螢幕（6.5 吋以上）</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="screenSize" value="none">
+                                <span>不限</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 儲存空間 -->
+                    <div class="form-group">
+                        <label class="form-label">儲存空間需求</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="storage" value="64" required>
+                                <span>64GB</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="storage" value="128">
+                                <span>128GB</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="storage" value="256">
+                                <span>256GB</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="storage" value="512">
+                                <span>512GB 以上</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 電池續航 -->
+                    <div class="form-group">
+                        <label class="form-label">電池續航需求</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="battery" value="normal" required>
+                                <span>一般（可使用一天）</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="battery" value="long">
+                                <span>長效（可使用兩天以上）</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="battery" value="none">
+                                <span>不限</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 預約日期 -->
+                    <div class="form-group">
+                        <label class="form-label">預約日期</label>
+                        <input type="date" id="buyerDate" name="appointmentDate" class="form-select">
+                    </div>
+
+                    <button type="submit" class="submit-btn">🔍 尋找適合的手機</button>
+                </form>
+            </section>
+
+                    <section class="results-section" id="resultsSection" style="display: none;">
+                        <h2>媒合結果</h2>
+                        <div id="resultsContainer" class="results-container"></div>
+                    </section>
+                </div>
+
+            <!-- 賣家流程 -->
+            <div id="sellerTab" class="tab-content">
+                <section class="seller-section">
+                    <h2>賣家流程</h2>
+                    <form id="sellerForm">
+                        <!-- 是否加購整新 -->
+                        <div class="form-group">
+                            <label class="form-label">是否加購整新？</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="refurbished" value="yes" required>
+                                    <span>是：加購</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="refurbished" value="no">
+                                    <span>否：現況出售</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 選擇門市（移至是否加購整新之後） -->
+                        <div class="form-group">
+                            <label class="form-label">選擇台灣大哥大門市</label>
+                            <select name="store" id="storeSelect" class="form-select" required>
+                                <option value="">請選擇門市</option>
+                                <option value="taipei101">台北101門市</option>
+                                <option value="xinyi">信義威秀門市</option>
+                                <option value="zhongshan">中山站門市</option>
+                                <option value="ximen">西門町門市</option>
+                                <option value="banqiao">板橋車站門市</option>
+                                <option value="taoyuan">桃園機場門市</option>
+                                <option value="hsinchu">新竹巨城門市</option>
+                                <option value="taichung">台中一中門市</option>
+                                <option value="tainan">台南新光門市</option>
+                                <option value="kaohsiung">高雄夢時代門市</option>
+                            </select>
+                        </div>
+
+                        <!-- 門市聯絡資訊提示 -->
+                        <div id="storeInfo" class="store-info" style="display: none;">
+                            <div class="info-box">
+                                <h3>📞 請送至門市</h3>
+                                <p id="storeAddress"></p>
+                                <p id="storePhone"></p>
+                                <p id="storeHours"></p>
+                            </div>
+                        </div>
+
+                        <!-- 手機機型選擇（非整新機時顯示） -->
+                        <div id="phoneModelGroup" class="form-group" style="display: none;">
+                            <label class="form-label">選擇手機機型</label>
+                            <select name="phoneModel" id="phoneModelSelect" class="form-select">
+                                <option value="">請選擇機型</option>
+                                <optgroup label="iPhone">
+                                    <option value="iPhone15">iPhone 15</option>
+                                    <option value="iPhone14">iPhone 14</option>
+                                    <option value="iPhone13">iPhone 13</option>
+                                    <option value="iPhone12">iPhone 12</option>
+                                    <option value="iPhone11">iPhone 11</option>
+                                    <option value="iPhoneSE">iPhone SE</option>
+                                </optgroup>
+                                <optgroup label="Samsung">
+                                    <option value="S23">Galaxy S23</option>
+                                    <option value="S22">Galaxy S22</option>
+                                    <option value="S21">Galaxy S21</option>
+                                    <option value="A54">Galaxy A54</option>
+                                    <option value="A34">Galaxy A34</option>
+                                </optgroup>
+                                <optgroup label="OPPO">
+                                    <option value="FindX5">Find X5</option>
+                                    <option value="Reno10">Reno 10</option>
+                                    <option value="A78">A78</option>
+                                </optgroup>
+                                <optgroup label="vivo">
+                                    <option value="X90">X90</option>
+                                    <option value="Y78">Y78</option>
+                                    <option value="Y36">Y36</option>
+                                </optgroup>
+                                <optgroup label="小米">
+                                    <option value="13T">小米 13T</option>
+                                    <option value="13Lite">小米 13 Lite</option>
+                                    <option value="RedmiNote12">Redmi Note 12</option>
+                                </optgroup>
+                                <optgroup label="ASUS">
+                                    <option value="Zenfone10">Zenfone 10</option>
+                                    <option value="ROGPhone6">ROG Phone 6</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- 估價結果顯示 -->
+                        <div id="priceEstimate" class="price-estimate" style="display: none;">
+                            <div class="price-box">
+                                <h3>💰 預估價格</h3>
+                                <div class="price-value" id="priceValue"></div>
+                                <div class="price-note" id="priceNote"></div>
+                            </div>
+                        </div>
+
+                        <!-- 預約日期 -->
+                        <div class="form-group">
+                            <label class="form-label">預約日期</label>
+                            <input type="date" id="sellerDate" name="appointmentDate" class="form-select">
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" id="estimateBtn" class="estimate-btn">💰 一鍵估價</button>
+                            <button type="submit" class="submit-btn">✓ 確認送出</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+
+                <footer>
+                    <p>&copy; 2024 二手手機媒合</p>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
